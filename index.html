@@ -1,367 +1,463 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkyCode Free 1.21.00</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyCode Free 1.21.00 — Beta Changelog</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
     <style>
+        /* ----- RESET & GLOBAL ----- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 20px;
+        }
         body {
             background: #000;
-            color: #fff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 20px;
-            line-height: 1.6;
+            color: #e0e8f0;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
         }
-        .container {
-            max-width: 900px;
+        /* Анимированный фон с градиентом */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            background: #0a0a0a;
-            border: 1px solid #1a1a1a;
-            border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 0 30px rgba(0, 100, 255, 0.05);
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(59,130,246,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
-        /* Заголовок и кнопка */
+        /* След за курсором (белая дымка) */
+        #cursor-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter: blur(40px);
+            z-index: 0;
+            transition: left 0.08s ease-out, top 0.08s ease-out;
+            will-change: transform;
+        }
+
+        /* ----- MAIN CONTAINER (glass) ----- */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 32px;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 80px rgba(59,130,246,0.05);
+            padding: 40px 35px;
+            animation: fadeUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- HEADER ----- */
         .header {
             text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #1a2a3a;
-            padding-bottom: 20px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+            padding-bottom: 25px;
         }
         .header h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            color: #3b82f6; /* синий */
-            letter-spacing: 2px;
-            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-            margin-bottom: 10px;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa, #93bbfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(59,130,246,0.3);
+            margin-bottom: 6px;
+            display: inline-block;
         }
         .header .sub {
-            color: #8899aa;
-            font-size: 1rem;
+            font-size: 1.05rem;
+            color: #8899bb;
+            font-weight: 400;
+            letter-spacing: 0.5px;
         }
-        .btn {
-            display: inline-block;
-            background: #3b82f6;
-            color: #fff;
-            padding: 12px 32px;
-            border-radius: 50px;
-            text-decoration: none;
+        .header .sub span {
+            background: rgba(59,130,246,0.15);
+            padding: 2px 14px;
+            border-radius: 40px;
+            color: #60a5fa;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.25s ease;
-            border: none;
-            cursor: pointer;
-            margin: 8px 4px;
-        }
-        .btn:hover {
-            background: #ffffff;
-            color: #000;
-            box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
-            transform: scale(1.02);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #3b82f6;
-            color: #3b82f6;
-        }
-        .btn-outline:hover {
-            background: #3b82f6;
-            color: #000;
+            font-size: 0.9rem;
+            margin-left: 8px;
         }
         .btn-group {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            gap: 16px;
             margin-top: 20px;
         }
-        /* Основной контент — changelog */
-        .changelog {
-            margin-top: 25px;
-            background: #0d0d0d;
-            border-radius: 10px;
-            padding: 20px 25px;
-            border-left: 4px solid #3b82f6;
-            color: #d0d8e0;
-            font-size: 0.95rem;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            line-height: 1.7;
-        }
-        .changelog .title {
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid #3b82f6;
             color: #3b82f6;
-            font-size: 1.8rem;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            background: rgba(59,130,246,0.05);
+            box-shadow: 0 0 20px rgba(59,130,246,0.0);
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            background: #3b82f6;
+            color: #000;
+            box-shadow: 0 0 40px rgba(59,130,246,0.4);
+            transform: scale(1.05) translateY(-2px);
+            border-color: #3b82f6;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: #000;
+            border-color: #3b82f6;
+        }
+        .btn-primary:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 50px rgba(59,130,246,0.6);
+        }
+        .btn i {
+            font-style: normal;
+            font-size: 1.2rem;
+        }
+
+        /* ----- CHANGELOG (new structured) ----- */
+        .changelog {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 24px;
+            padding: 30px 30px 20px;
+            border-left: 4px solid #3b82f6;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        .changelog .title-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .changelog .title-block h2 {
+            font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+        .changelog .title-block .badge {
+            background: #facc15;
+            color: #000;
+            font-weight: 700;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .changelog .title-block .beta-stars {
+            color: #facc15;
+            font-size: 1.1rem;
+            margin-left: auto;
+        }
+        /* секции */
+        .section {
+            margin-bottom: 32px;
+        }
+        .section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .changelog .title span {
-            background: #1a2a3a;
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            color: #ffcc00;
+        .section h3 .icon {
+            font-size: 1.6rem;
+            line-height: 1;
         }
-        .changelog pre {
-            font-family: inherit;
-            margin: 0;
-            padding: 0;
-            background: transparent;
-            color: #d0d8e0;
-            white-space: pre-wrap;
+        .section ul {
+            list-style: none;
+            padding-left: 0;
         }
-        .changelog .highlight {
-            color: #facc15; /* жёлтый для плюсов */
+        .section ul li {
+            padding: 6px 0 6px 28px;
+            position: relative;
+            line-height: 1.6;
+            color: #c8d0dc;
+            font-size: 0.96rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
         }
-        .changelog .fix {
-            color: #34d399; /* зелёный для исправлений */
+        .section ul li:last-child {
+            border-bottom: none;
         }
-        .changelog .change {
-            color: #60a5fa; /* голубой для изменений */
+        .section ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 4px;
+            color: #3b82f6;
+            font-weight: 700;
         }
-        .changelog .dev {
-            color: #a78bfa; /* фиолетовый для разработки */
+        .section.added ul li::before { color: #60a5fa; }
+        .section.changed ul li::before { color: #fbbf24; }
+        .section.fixed ul li::before { color: #34d399; }
+
+        .section ul li strong {
+            color: #e0e8f0;
+            font-weight: 600;
         }
+        .section ul li .sub-item {
+            display: block;
+            padding-left: 20px;
+            color: #9aa8b9;
+            font-size: 0.92rem;
+            border-left: 2px solid rgba(59,130,246,0.15);
+            margin-top: 4px;
+        }
+
+        /* ----- FOOTER (BETA BUTTON) ----- */
         .footer {
-            margin-top: 35px;
+            margin-top: 40px;
             text-align: center;
-            border-top: 1px solid #1a2a3a;
-            padding-top: 25px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(59,130,246,0.12);
         }
-        .footer .beta-btn {
-            background: #3b82f6;
+        .beta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: #000;
-            padding: 14px 45px;
-            border-radius: 50px;
             font-weight: 700;
             font-size: 1.2rem;
+            padding: 16px 52px;
+            border-radius: 80px;
             text-decoration: none;
-            display: inline-block;
-            transition: all 0.25s;
-            border: 2px solid #3b82f6;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(59,130,246,0.2);
+            letter-spacing: 0.5px;
+            border: 2px solid transparent;
         }
-        .footer .beta-btn:hover {
+        .beta-btn:hover {
             background: #fff;
             color: #000;
             border-color: #fff;
-            box-shadow: 0 0 40px rgba(59, 130, 246, 0.7);
-            transform: scale(1.04);
+            box-shadow: 0 0 60px rgba(59,130,246,0.5);
+            transform: scale(1.05);
         }
-        .footer .stars {
-            color: #ffcc00;
+        .footer .stars-line {
+            margin-top: 16px;
+            color: #facc15;
             font-size: 1rem;
-            margin-top: 12px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
         }
-        /* Курсор белый при наведении на ссылки и кнопки */
-        a:hover, .btn:hover, .beta-btn:hover {
+        .footer .caption {
+            margin-top: 10px;
+            color: #556688;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* ---- адаптивность ---- */
+        @media (max-width: 700px) {
+            .container { padding: 24px 18px; }
+            .header h1 { font-size: 2.2rem; }
+            .btn { padding: 10px 22px; font-size: 0.9rem; }
+            .changelog { padding: 20px 16px; }
+            .changelog .title-block h2 { font-size: 1.5rem; }
+            .section h3 { font-size: 1.1rem; }
+            .section ul li { font-size: 0.88rem; padding-left: 22px; }
+        }
+        @media (max-width: 450px) {
+            .header h1 { font-size: 1.8rem; }
+            .beta-btn { padding: 14px 30px; font-size: 1rem; }
+        }
+
+        /* Анимация для элементов списка */
+        .section ul li {
+            opacity: 0;
+            animation: slideIn 0.4s ease forwards;
+        }
+        .section.added ul li:nth-child(1) { animation-delay: 0.05s; }
+        .section.added ul li:nth-child(2) { animation-delay: 0.10s; }
+        .section.added ul li:nth-child(3) { animation-delay: 0.15s; }
+        .section.added ul li:nth-child(4) { animation-delay: 0.20s; }
+        .section.added ul li:nth-child(5) { animation-delay: 0.25s; }
+        .section.added ul li:nth-child(6) { animation-delay: 0.30s; }
+        .section.added ul li:nth-child(7) { animation-delay: 0.35s; }
+        .section.added ul li:nth-child(8) { animation-delay: 0.40s; }
+        .section.added ul li:nth-child(9) { animation-delay: 0.45s; }
+        .section.changed ul li:nth-child(1) { animation-delay: 0.10s; }
+        .section.changed ul li:nth-child(2) { animation-delay: 0.15s; }
+        .section.changed ul li:nth-child(3) { animation-delay: 0.20s; }
+        .section.fixed ul li:nth-child(1) { animation-delay: 0.10s; }
+        .section.fixed ul li:nth-child(2) { animation-delay: 0.15s; }
+        .section.fixed ul li:nth-child(3) { animation-delay: 0.20s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-12px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* дополнительный эффект для ссылок */
+        a {
             cursor: pointer;
-        }
-        /* Делаем подсветку зоны курсора белым — добавляем glow при наведении на контейнер */
-        .container:hover {
-            box-shadow: 0 0 50px rgba(255, 255, 255, 0.05);
-        }
-        /* Для мобилок */
-        @media (max-width: 600px) {
-            .container { padding: 15px; }
-            .header h1 { font-size: 2rem; }
-            .btn { padding: 10px 20px; font-size: 0.95rem; }
-            .changelog { padding: 15px; font-size: 0.85rem; }
-        }
-        /* Чтобы текст был читаем, делаем некоторые элементы синими */
-        .blue-text {
-            color: #3b82f6;
-        }
-        .glow {
-            text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
         }
     </style>
 </head>
 <body>
+
+<!-- След за курсором -->
+<div id="cursor-glow"></div>
+
 <div class="container">
     <div class="header">
-        <h1>SkyCode Free <span style="color:#fff; font-weight:300;">1.21.00</span></h1>
-        <div class="sub">Самый быстрый и стабильный клиент для Bedrock</div>
+        <h1>SkyCode Free 1.21.00</h1>
+        <div class="sub">
+            Самый быстрый Bedrock-клиент <span>Beta 200⭐</span>
+        </div>
         <div class="btn-group">
-            <a href="https://t.me/ImmortalClientBedrock" target="_blank" class="btn">Перейти в Telegram</a>
+            <a href="https://t.me/ImmortalClientBedrock" target="_blank" class="btn btn-primary">
+                <i>📱</i> Перейти в Telegram
+            </a>
         </div>
     </div>
 
-    <!-- Блок с changelog -->
     <div class="changelog">
-        <div class="title">
-            📋 SkyCode Devlog <span>Beta 200⭐</span>
+        <div class="title-block">
+            <h2>📋 В бета версии имеется</h2>
+            <span class="badge">Changelog</span>
+            <span class="beta-stars">⭐ 200 звёзд</span>
         </div>
-        <pre>
-# Changelog SkyCode ❤️
 
-[!] Changelog
+        <!-- Секция Добавлено -->
+        <div class="section added">
+            <h3><span class="icon">➕</span> Добавлено</h3>
+            <ul>
+                <li><strong>Arrows</strong> — добавлен новый визуальный элемент.</li>
+                <li><strong>HUD → Style → New</strong> — добавлен новый стиль HUD.</li>
+                <li><strong>NameProject</strong> — модуль добавлен и полностью готов к использованию.</li>
+                <li><strong>Server Sneak</strong> — добавлен модуль для игроков на FrizMine. Улучшает работу совместно с Aura и снижает вероятность обнаружения атак античитом при нестандартной дистанции.</li>
+                <li><strong>Streamer Mod</strong> — добавлен новый модуль для стримеров.</li>
+                <li><strong>TargetESP → Crystal</strong> — добавлен новый режим отображения цели.</li>
+                <li><strong>ElytraTarget</strong>
+                    <span class="sub-item">— Добавлено позднее применение траектории.</span>
+                    <span class="sub-item">— Скорость движения переработана: теперь используется плавное ускорение и торможение.</span>
+                </li>
+            </ul>
+        </div>
 
-[+] Добавления / Изменения:
+        <!-- Секция Изменено -->
+        <div class="section changed">
+            <h3><span class="icon">🔄</span> Изменено</h3>
+            <ul>
+                <li><strong>Freecam</strong>
+                    <span class="sub-item">— Подавлен внутриблочный оверлей.</span>
+                    <span class="sub-item">— Рендер камеры полностью отделён от состояния игрока при работе с Void.</span>
+                    <span class="sub-item">— Исходные флаги корректно восстанавливаются после отключения.</span>
+                    <span class="sub-item">— Данные блоков не изменяются.</span>
+                </li>
+                <li><strong>ElytraTarget</strong>
+                    <span class="sub-item">— Улучшен режим Predict.</span>
+                    <span class="sub-item">— Цель теперь сохраняется при использовании Fly.</span>
+                    <span class="sub-item">— Улучшена работа при нажатии клавиш движения.</span>
+                </li>
+                <li><strong>Aura</strong>
+                    <span class="sub-item">— Теперь использует текущую цель ElytraTarget.</span>
+                    <span class="sub-item">— После отключения ElytraTarget автоматически возвращается к стандартному поиску цели.</span>
+                </li>
+            </ul>
+        </div>
 
-  [+] AimAssist -> Новый модуль помощи при наведении.
-  [+] ElytraTarget -> Новый модуль для полёта вокруг цели. Добавлены режимы Smoothness, HvH и Predict.
-  [+] AutoFirework -> Автоматическое использование фейерверков во время полёта.
-  [+] RenderLocal -> Новый визуальный модуль.
-  [+] InventoryHUD -> Добавлен новый HUD инвентаря (тестовая версия).
-  [+] ClickGUI -> Добавлены новые стили:
-      • Solstice
-      • SkyCode
-      • Nursultan 1.16.5
-  [+] HUD -> Добавлен новый стиль "Nursultan".
-  [+] Watermark -> Добавлены новые элементы:
-      • Название клиента
-      • FPS
-      • Ping
-      • Время
-      • Координаты (RU)
-  [+] Interface -> Полностью переработана система тем.
-      Добавлены темы:
-      • Custom
-      • Purple
-      • Blue
-      • Ocean
-      • SkyCode
-      • New Year
-      • Halloween
-      • Spring
-      • HvH
-      Новые настройки:
-      ✓ Использовать тему Interface
-      ✓ Использовать тему Interface в GUI
-  [+] Notification -> Добавлены новые стили уведомлений.
-      Новые настройки:
-      ✓ Стиль уведомлений
-      ✓ Применять стиль Interface к уведомлениям
-  [+] Edition Faker -> Исправлены вылеты.
-      Теперь корректно отображает выбранное устройство в чате и над головой.
-      (Обход Mobile Anarchy пока отсутствует.)
-  [+] Device Spoof -> Добавлен новый модуль.
-      В данный момент находится в стадии тестирования.
+        <!-- Секция Исправлено -->
+        <div class="section fixed">
+            <h3><span class="icon">✅</span> Исправлено</h3>
+            <ul>
+                <li><strong>AutoFirework</strong>
+                    <span class="sub-item">— Исправлены ложные срабатывания во время еды, питья и удержания кнопки использования предмета.</span>
+                    <span class="sub-item">— Фейерверки теперь используются только при необходимости: при потере скорости или резком снижении.</span>
+                </li>
+                <li><strong>AntiBot</strong> — исправлена и улучшена работа модуля.</li>
+                <li><strong>Spoof Window</strong> — исправлены проблемы с работой окна Spoof. Улучшена стабильность интерфейса.</li>
+            </ul>
+        </div>
 
-[/] Исправления
-
-  [/] Исправлены краши Edition Faker.
-  [/] Улучшена работа визуальной части клиента.
-  [/] Исправлены различные мелкие ошибки.
-  [/] Оптимизирована производительность некоторых модулей.
-
-⚙️ В разработке
-
-  • Notification о низком здоровье.
-  • Notification об окончании эффектов зелий.
-  • Полная доработка InventoryHUD.
-  • Улучшение Device Spoof.
-  • Доработка ElytraTarget.
-  • Новые темы ClickGUI.
-  • Новые визуальные эффекты.
-
-P.S. Чем больше вашей активности и отзывов, тем быстрее выйдет следующее обновление. 🥵
-
-~ Aura Rotations Fix.
-~ Оптимизация клиента.
-~ Новый стиль Watermark под названием Nursultan (полная копия ватермарки из Нурика).
-~ FogColor меняет цвет тумана позже хочу попробовать сделать на небо
-~ Jump Circles 
-~ фикс багов и маленькая визуальная часть
-
-~ sounds ( типо спотифай добавил для того что бы в клиенте можно было слушать музыку хз )
-
-За два дня работы сделано : 
--Фикс краша Animations в сурсах 
-1.21.100 
--Namegats > Prefix 
--AimAsssit ( завтра сделаю нормальный сейчас это TargetLock )
--Aura > Predict , BackTrack 
--Hit Particle > Stars , Hearts , Skull 
--ClickGui > Solstice , SkyCode
--HUD > SkyCode , SkyCode V2
--TatgetHUD > Glass , SkyCode
--PotionHUD
--KeyBinds
--Interface > галочка test 
--Фикс ротации от F5
-
-~ Spotify ( полностью рабочий и работает прекрасно. )
-
-~ HudEditor раньше был багнутый, откатывал изменения и фантомно был дублирован. Сейчас работает корректно, но всё равно фантомно дублирует. Полный фикс позже, хотя и так сойдёт.
-~ Sounds: поддержка треков .m4a
-
-~ Tatget ESP
-
-~ Aura новая ротация Byppas очень легитная, прямо очень. Скорость ротации настроить нельзя, но, вне этого, она очень приятная.
-
-~ Auto Firework fix теперь фейерверки используются только в полёте (раньше, когда он был у вас включён, вы не могли есть и взаимодействовать с чем-либо)
-
-~ новая функция Target ESP моды : Квадратик  , Квадратик 2 , Квадратик 3 , Призраки 
-~ Auto Firework работает только в элитрах и в полёте
-
-~ Auto Firework больше не фантомный. Фикс был сделан давно, но не записан. Первая версия была такой, что она не обходила FrizMine, что с ним было: он использовал фейерверк, и у вас в руках отображался меч, а для других — фейерверк. Короче, после Auto Firework у вас в руках был фантомный меч. Я это исправил.
-
-~ Обновление: добавлена FOV Aura 0/360.
-~ Обновление: добавлено Auto Sword (с настройками).
-~ Surround.
-~ Auto Anchor (заражает и автоматически взрывает Якорь. ТЕСТ!).
-~ Новые опции в Aura : удары критами + автопрыжок; не бить, когда кушаешь; не бить через стены. (Всё работает корректно).
-
-~ Исправлен баг TargetESP для мода "Призраки" теперь он работает корректно, нет сброса после 360°, работа мода продолжается после 360° всё функционирует правильно!
-~ Изменения Aura > Fov Limit теперь работает корректно и стабильно.
-
-~ Исправление: HitBox теперь можно привязывать.
-~ Исправление: Reach теперь не вызывает краш при включении, и его также можно привязывать.
-
-~ add Arrows
-
-~ HUD > Style > New
-
-~ add NameProject полностью рабочий
-
-~ add Server Sneak добавлен для юзеров которые играют на сервер FrizMine 
-Если вы будете бить игрока 
-Aura + Server Sneak то вас не будет детектить Анти Чит за ричи
-
-~ AntiBot fix
-
-~ add Streamer Mod
-
-Changelog
-
-[+] Добавлено
-
-- ElytraTarget: добавлено позднее применение траектории.
-- ElytraTarget: скорость переведена на плавное ускорение и торможение.
-
-[~] Изменено
-
-- Freecam: подавлен внутриблочный оверлей, рендер камеры полностью отделён от состояния игрока для Void, исходные флаги корректно восстанавливаются. Данные блоков не изменяются.
-- ElytraTarget: улучшен Predict, цель сохраняется при Fly и нажатиях клавиш движения.
-- Aura: теперь использует только текущую цель ElytraTarget и автоматически возвращается к обычному поиску после его отключения.
-
-[✓] Исправлено
-
-- AutoFirework: исправлены ложные срабатывания во время еды, питья и удержания использования предмета; ракеты теперь запускаются только при потере скорости или резком снижении.
-
-[~] фикс Окна Spoof )
-        </pre>
+        <!-- P.S. и дополнительный текст можно добавить, но он не указан, оставим как есть -->
+        <div style="margin-top: 20px; color: #556688; font-size: 0.9rem; text-align: right; border-top: 1px solid rgba(59,130,246,0.08); padding-top: 16px;">
+            <span style="color: #facc15;">🥵</span> Активность ускоряет выход обновлений!
+        </div>
     </div>
 
     <div class="footer">
-        <a href="https://t.me/LouryXQTT1" target="_blank" class="beta-btn">🔥 Приобрести Beta</a>
-        <div class="stars">⭐ Доступно за 200 звёзд ⭐</div>
-        <div style="margin-top: 15px; color: #556; font-size: 0.8rem;">SkyCode — ваш путь к идеальной игре</div>
+        <a href="https://t.me/LouryXQTT1" target="_blank" class="beta-btn">
+            🔥 Приобрести Beta
+        </a>
+        <div class="stars-line">⭐ Доступно за 200 звёзд ⭐</div>
+        <div class="caption">SkyCode — твой идеальный выбор для Bedrock</div>
     </div>
 </div>
+
+<script>
+    // След за курсором (белый glow)
+    const glow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+    });
+    // При скрытии курсора с окна — прячем след (опционально)
+    document.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+    });
+    document.addEventListener('mouseenter', () => {
+        glow.style.opacity = '1';
+    });
+</script>
+
 </body>
-  </html>
+    </html>
